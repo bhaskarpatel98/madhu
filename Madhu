@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dear Madhu</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #c9ffbf, #ffafbd);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 650px;
+    width: 90%;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    color: #ff4b6e;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 18px;
+    color: #333;
+    line-height: 1.7;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    padding: 12px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+#yes {
+    background: #4CAF50;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.05);
+}
+
+#no {
+    background: #f44336;
+    color: white;
+}
+
+.popup {
+    display: none;
+    margin-top: 20px;
+    background: #fff0f3;
+    color: #b00020;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+a {
+    color: #ff4b6e;
+    font-weight: bold;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+    <h1>Dear Madhu 🌸</h1>
+
+    <p id="typeText"></p>
+
+    <div class="buttons">
+        <button id="yes" onclick="openNext()">Yes</button>
+        <button id="no" onclick="hideNo()">No</button>
+    </div>
+
+    <div class="popup" id="popup">
+        This “No” seems a bit shy 🙈  
+        <br>
+        Maybe ignore it and gently click <b>Yes</b>?
+    </div>
+</div>
+
+<div class="container" id="page2" style="display:none;">
+    <p>
+        Then why are you not adding him as a friend on Snapchat  
+        and also please save his number?
+    </p>
+
+    <p>
+        He is unable to see your status, and honestly…  
+        he waits eagerly for your snaps because he genuinely wants  
+        to know what’s happening in your life.
+    </p>
+
+    <p>
+        Your snaps, stories and statuses are really very cute 💙
+    </p>
+
+    <p style="margin-top:30px;">
+        <a href="https://www.snapchat.com/add/bhasskarr?share_id=Efd4MELDcgk&locale=en-US" target="_blank">
+            Click Me
+        </a>
+        <br>
+        to add him as soon as possible 😊
+    </p>
+</div>
+
+<script>
+const text = "Do you consider Bhaskar as your friend?";
+let i = 0;
+
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 60);
+    }
+}
+typeEffect();
+
+function hideNo() {
+    document.getElementById("no").style.display = "none";
+    document.getElementById("popup").style.display = "block";
+}
+
+function openNext() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+</script>
+
+</body>
+</html>
